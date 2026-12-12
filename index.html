@@ -1,0 +1,3126 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" id="meta-theme-color" content="#F3F9FF" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" id="apple-status-bar" content="default" />
+  <meta name="apple-mobile-web-app-title" content="FocusLock" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>FocusLock — Minimal Study App Blocker</title>
+
+  <!-- Sky Blue FocusLock App Icon (Android, iPhone, Windows & Mac) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='26' fill='%230EA5E9'/%3E%3Cpath d='M0 0h108v46C80 62 32 62 0 46V0z' fill='%2338BDF8' opacity='0.45'/%3E%3Cpath d='M42 49v-8c0-6.63 5.37-12 12-12s12 5.37 12 12v8' fill='none' stroke='%23FFFFFF' stroke-width='5.2' stroke-linecap='round'/%3E%3Crect x='33' y='49' width='42' height='27' rx='6' fill='%23FFFFFF'/%3E%3Ccircle cx='54' cy='61.5' r='3.2' fill='%230284C7'/%3E%3Cpath d='M52.5 63.5h3l.5 4.2h-4z' fill='%230284C7'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='26' fill='%230EA5E9'/%3E%3Cpath d='M0 0h108v46C80 62 32 62 0 46V0z' fill='%2338BDF8' opacity='0.45'/%3E%3Cpath d='M42 49v-8c0-6.63 5.37-12 12-12s12 5.37 12 12v8' fill='none' stroke='%23FFFFFF' stroke-width='5.2' stroke-linecap='round'/%3E%3Crect x='33' y='49' width='42' height='27' rx='6' fill='%23FFFFFF'/%3E%3Ccircle cx='54' cy='61.5' r='3.2' fill='%230284C7'/%3E%3Cpath d='M52.5 63.5h3l.5 4.2h-4z' fill='%230284C7'/%3E%3C/svg%3E"
+  />
+
+  <style>
+    /* ============================================================
+       FocusLock — 100% Offline-Ready Self-Contained Sky Blue CSS
+       Works identically on Android, iPhone, iPad, Windows & Mac
+       ============================================================ */
+    :root {
+      --outer-bg: #E5F2FF;
+      --shell-bg: #F3F9FF;
+      --shell-bg-nav: rgba(243, 249, 255, 0.92);
+      --overlay-bg: rgba(243, 249, 255, 0.96);
+      --card-bg: #FFFFFF;
+      --card-subtle-bg: rgba(240, 249, 255, 0.85);
+      --card-hover: rgba(224, 242, 254, 0.55);
+      --ink: #0F172A;
+      --ink-secondary: #475569;
+      --muted: #64748B;
+      --placeholder: #94A3B8;
+      --border: rgba(12, 74, 110, 0.08);
+      --border-soft: rgba(12, 74, 110, 0.06);
+      --border-strong: rgba(12, 74, 110, 0.14);
+      --track-stroke: rgba(12, 74, 110, 0.08);
+      --accent: #0284C7;
+      --accent-bright: #0EA5E9;
+      --accent-hover: #0EA5E9;
+      --accent-ink: #FFFFFF;
+      --accent-soft: rgba(14, 165, 233, 0.10);
+      --accent-soft-border: rgba(14, 165, 233, 0.20);
+      --accent-pill-bg: rgba(14, 165, 233, 0.06);
+      --dot-idle: #7DD3FC;
+      --toggle-off: rgba(12, 74, 110, 0.13);
+      --toggle-thumb-off: #FFFFFF;
+      --toggle-thumb-on: #FFFFFF;
+      --bar-filled: rgba(12, 74, 110, 0.68);
+      --bar-empty: rgba(12, 74, 110, 0.07);
+      --amber-bg: rgba(245, 158, 11, 0.11);
+      --amber-border: rgba(245, 158, 11, 0.22);
+      --amber-text: #B45309;
+      --red-bg: rgba(239, 68, 68, 0.10);
+      --red-border: rgba(239, 68, 68, 0.20);
+      --red-text: #DC2626;
+      --toast-bg: #0F172A;
+      --toast-ink: #FFFFFF;
+      --shell-shadow: 0 24px 70px -20px rgba(2, 132, 199, 0.18);
+    }
+
+    html.dark {
+      --outer-bg: #04080F;
+      --shell-bg: #08101A;
+      --shell-bg-nav: rgba(8, 16, 26, 0.92);
+      --overlay-bg: rgba(8, 16, 26, 0.96);
+      --card-bg: #0F1A28;
+      --card-subtle-bg: #152233;
+      --card-hover: rgba(12, 74, 110, 0.28);
+      --ink: #F0F9FF;
+      --ink-secondary: #94A3B8;
+      --muted: #8DA2BC;
+      --placeholder: #5B708B;
+      --border: rgba(186, 230, 253, 0.09);
+      --border-soft: rgba(186, 230, 253, 0.07);
+      --border-strong: rgba(186, 230, 253, 0.15);
+      --track-stroke: rgba(186, 230, 253, 0.09);
+      --accent: #38BDF8;
+      --accent-bright: #38BDF8;
+      --accent-hover: #7DD3FC;
+      --accent-ink: #08101A;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-soft-border: rgba(56, 189, 248, 0.24);
+      --accent-pill-bg: rgba(56, 189, 248, 0.08);
+      --dot-idle: #0369A1;
+      --toggle-off: rgba(186, 230, 253, 0.15);
+      --toggle-thumb-off: #CBD5E1;
+      --toggle-thumb-on: #08101A;
+      --bar-filled: rgba(186, 230, 253, 0.72);
+      --bar-empty: rgba(186, 230, 253, 0.09);
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.24);
+      --amber-text: #FBBF24;
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --red-border: rgba(239, 68, 68, 0.24);
+      --red-text: #F87171;
+      --toast-bg: #38BDF8;
+      --toast-ink: #08101A;
+      --shell-shadow: 0 24px 80px -20px rgba(0, 0, 0, 0.78);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overscroll-behavior: none;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Inter", system-ui, sans-serif;
+      background-color: var(--outer-bg);
+      color: var(--ink);
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    button, input, a {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      touch-action: manipulation;
+    }
+
+    a {
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+
+    .hidden { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .hold-gesture-btn {
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Main App Shell */
+    #app-shell {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      background-color: var(--shell-bg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: background-color 0.25s ease;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 24px;
+      }
+      #app-shell {
+        max-width: 420px;
+        height: 820px;
+        max-height: 92vh;
+        border-radius: 34px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shell-shadow);
+      }
+    }
+
+    /* 1. Top Header with iPhone Safe Area Support */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 24px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .app-header {
+        padding: 20px 24px 16px;
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background-color: var(--accent-bright);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(14, 165, 233, 0.28);
+    }
+
+    .brand-icon svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: all 0.25s ease;
+    }
+
+    .status-pill.is-blocking {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-soft-border);
+      color: var(--accent);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: var(--dot-idle);
+    }
+
+    .status-dot.is-blocking {
+      background-color: var(--accent-bright);
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    .theme-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      transition: transform 0.15s ease, color 0.2s ease;
+    }
+
+    .theme-btn:active { transform: scale(0.94); }
+    .theme-btn svg { width: 16px; height: 16px; }
+    .icon-sun { display: none; }
+    html.dark .icon-moon { display: none; }
+    html.dark .icon-sun { display: block; }
+
+    /* Main Scroll Area */
+    .main-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+      position: relative;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .main-scroll::-webkit-scrollbar { display: none; }
+
+    /* Tab Sections */
+    .tab-section {
+      animation: tabFade 0.2s ease-out forwards;
+    }
+
+    #tab-focus {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+      gap: 24px;
+    }
+
+    /* Circular Timer Ring */
+    .timer-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 8px;
+    }
+
+    .ring-container {
+      position: relative;
+      width: 236px;
+      height: 236px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-pulse-bg {
+      position: absolute;
+      inset: 8px;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.25);
+      filter: blur(22px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .ring-pulse-bg.is-active {
+      opacity: 1;
+      animation: calmPulse 3.6s ease-in-out infinite;
+    }
+
+    .ring-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: var(--track-stroke);
+      stroke-width: 5;
+    }
+
+    .progress-ring-circle {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 5;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.5s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      user-select: none;
+    }
+
+    .timer-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .timer-display {
+      font-size: 48px;
+      font-weight: 300;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .timer-summary {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Setup Controls */
+    .stack-md { display: flex; flex-direction: column; gap: 16px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 10px; }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .preset-btn {
+      padding: 10px 0;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background-color: var(--card-bg);
+      color: var(--ink-secondary);
+      transition: all 0.18s ease;
+    }
+
+    .preset-btn:active { transform: scale(0.95); }
+
+    .preset-btn.is-selected {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .custom-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+    }
+
+    .custom-box label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .custom-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .custom-input {
+      width: 64px;
+      text-align: right;
+      font-size: 14px;
+      font-weight: 500;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-strong);
+      padding: 2px 0;
+      outline: none;
+    }
+
+    .custom-input:focus {
+      border-bottom-color: var(--accent);
+    }
+
+    .btn-mini {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-mini:active { transform: scale(0.95); }
+
+    /* Strict Lock Card */
+    .strict-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .strict-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .strict-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .strict-icon svg { width: 14px; height: 14px; }
+    .strict-title { font-size: 13px; font-weight: 500; line-height: 1.25; }
+    .strict-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .accent-badge {
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Action Buttons */
+    .actions-wrap {
+      padding: 4px 0 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px;
+      border-radius: 9999px;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.22);
+      transition: background-color 0.18s ease, transform 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover { background-color: var(--accent-hover); }
+    .btn-primary:active { transform: scale(0.985); }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 14px;
+      border-radius: 9999px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:hover { background-color: var(--card-hover); }
+    .btn-secondary:active { transform: scale(0.985); }
+    .btn-secondary svg { width: 16px; height: 16px; color: var(--accent-bright); }
+
+    .btn-ghost {
+      width: 100%;
+      padding: 12px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: color 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-ghost:hover { color: var(--ink); }
+    .btn-ghost:active { transform: scale(0.99); }
+    .btn-ghost svg { width: 14px; height: 14px; }
+
+    .btn-text-subtle {
+      width: 100%;
+      padding: 10px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+
+    .btn-text-subtle:hover { color: var(--ink); }
+
+    .locked-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      background-color: var(--accent-pill-bg);
+      border: 1px solid var(--accent-soft-border);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .locked-banner svg { width: 14px; height: 14px; color: var(--accent-bright); flex-shrink: 0; }
+
+    .emergency-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-radius: 16px;
+      background-color: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      font-size: 12px;
+    }
+
+    .emergency-pill-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--amber-text);
+      font-weight: 500;
+    }
+
+    .amber-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #F59E0B;
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    .relock-inline {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Apps Tab */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .locked-chip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .locked-chip svg { width: 12px; height: 12px; }
+
+    .add-app-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .text-input {
+      flex: 1;
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .text-input::placeholder { color: var(--placeholder); }
+    .text-input:focus { border-color: var(--accent); }
+    .text-input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .add-btn {
+      padding: 10px 16px;
+      border-radius: 16px;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .add-btn:active { transform: scale(0.95); }
+    .add-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .card-list {
+      border-radius: 16px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .app-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      gap: 12px;
+      transition: background-color 0.18s ease;
+    }
+
+    .app-row:last-child { border-bottom: none; }
+    .app-row.is-clickable { cursor: pointer; }
+    .app-row.is-clickable:hover { background-color: var(--card-hover); }
+
+    .app-row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .app-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border-soft);
+      background-color: var(--card-subtle-bg);
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+
+    .app-icon-box.is-blocked {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+    }
+
+    .app-icon-box svg { width: 16px; height: 16px; }
+
+    .app-meta { min-width: 0; }
+    .app-name {
+      font-size: 13.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .app-status { font-size: 11px; color: var(--muted); }
+
+    .app-row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .remove-app-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--placeholder);
+      transition: color 0.18s ease;
+    }
+
+    .remove-app-btn:hover { color: #EF4444; }
+    .remove-app-btn svg { width: 14px; height: 14px; }
+
+    /* Minimal iOS-style Switch */
+    .switch-btn {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 9999px;
+      background-color: var(--toggle-off);
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    .switch-btn.is-on { background-color: var(--accent); }
+    .switch-btn.is-locked { opacity: 0.7; cursor: not-allowed; }
+
+    .switch-thumb {
+      display: block;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background-color: var(--toggle-thumb-off);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+      transform: translateX(2px);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .switch-btn.is-on .switch-thumb {
+      transform: translateX(22px);
+      background-color: var(--toggle-thumb-on);
+    }
+
+    .hint-text {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding-top: 4px;
+      margin: 0;
+    }
+
+    .empty-row {
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Stats Tab */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-card {
+      padding: 14px;
+      border-radius: 16px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+    }
+
+    .stat-label { font-size: 11px; color: var(--muted); }
+    .stat-value {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-top: 4px;
+    }
+    .stat-value.is-accent { color: var(--accent); }
+
+    .chart-card {
+      padding: 16px;
+      border-radius: 16px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+    }
+
+    .chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .chart-title { font-size: 12.5px; font-weight: 500; }
+    .chart-sub { font-size: 11px; color: var(--muted); }
+
+    .weekly-chart {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 112px;
+      padding-top: 8px;
+    }
+
+    .chart-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 6px;
+    }
+
+    .chart-track {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .chart-bar {
+      width: 100%;
+      max-width: 26px;
+      border-radius: 8px;
+      background-color: var(--bar-empty);
+      transition: height 0.45s ease;
+    }
+
+    .chart-bar.has-val { background-color: var(--bar-filled); }
+    .chart-bar.is-today { background-color: var(--accent-bright); }
+
+    .chart-day { font-size: 10px; color: var(--muted); }
+    .chart-day.is-today { font-weight: 600; color: var(--ink); }
+
+    .history-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .reset-btn {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+
+    .reset-btn:hover { color: var(--ink); }
+    .reset-btn.is-armed { color: var(--red-text); }
+
+    .history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      gap: 10px;
+    }
+    .history-row:last-child { border-bottom: none; }
+    .history-title { font-size: 13px; font-weight: 500; }
+    .history-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Bottom Navigation with iPhone Home Bar Safe Area */
+    .bottom-nav {
+      padding: 10px 24px calc(10px + env(safe-area-inset-bottom, 0px));
+      background-color: var(--shell-bg-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .bottom-nav {
+        padding: 12px 24px;
+      }
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 0;
+      border-radius: 12px;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-tab.is-active { color: var(--accent); }
+    .nav-tab svg { width: 19px; height: 19px; }
+    .nav-tab span { font-size: 10.5px; font-weight: 500; margin-top: 4px; }
+
+    /* ============================================================
+       Overlays & Modals (Block Screen, Emergency Confirm, Dialer)
+       ============================================================ */
+    .full-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--overlay-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(28px + env(safe-area-inset-top, 0px)) 28px calc(28px + env(safe-area-inset-bottom, 0px));
+      animation: overlayIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @media (min-width: 640px) {
+      .full-overlay { padding: 32px; }
+    }
+
+    .block-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .block-icon-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 22px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      color: var(--accent);
+    }
+
+    .block-icon-box svg { width: 28px; height: 28px; }
+
+    .block-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .block-countdown {
+      font-size: 32px;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+      margin-top: 12px;
+    }
+
+    /* Emergency Confirmation Sheet */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(2, 6, 23, 0.52);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+      animation: overlayIn 0.22s ease forwards;
+    }
+
+    @media (min-width: 640px) {
+      .sheet-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .sheet-card {
+      width: 100%;
+      border-radius: 24px;
+      background-color: var(--shell-bg);
+      border: 1px solid var(--border);
+      padding: 24px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    html.dark .sheet-card { background-color: var(--card-bg); }
+
+    .sheet-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .amber-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background-color: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .amber-icon-box svg { width: 18px; height: 18px; }
+    .sheet-title { margin: 0; font-size: 15.5px; font-weight: 600; letter-spacing: -0.02em; }
+    .sheet-sub { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+    .hold-btn {
+      position: relative;
+      width: 100%;
+      padding: 14px;
+      border-radius: 9999px;
+      overflow: hidden;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-size: 13px;
+      font-weight: 500;
+      transition: transform 0.15s ease;
+    }
+
+    .hold-btn:active { transform: scale(0.99); }
+
+    .hold-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      background-color: rgba(251, 191, 36, 0.55);
+      pointer-events: none;
+    }
+
+    .hold-label {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Emergency Dialer */
+    .dialer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dialer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background-color: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .dialer-done {
+      padding: 6px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .dialer-done:hover { color: var(--ink); }
+
+    .dialer-screen {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .dialer-caption {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .dialer-number-wrap {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+    }
+
+    .dialer-number {
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dialer-number.is-placeholder {
+      font-size: 20px;
+      color: var(--placeholder);
+    }
+
+    .quick-112 {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background-color: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red-text);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 270px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .dial-key {
+      padding: 14px 0;
+      border-radius: 16px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      font-size: 20px;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .dial-key:active {
+      transform: scale(0.94);
+      background-color: var(--card-hover);
+    }
+
+    .dial-key svg { width: 20px; height: 20px; color: var(--muted); }
+
+    /* Toast */
+    .toast {
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 8px);
+      position: absolute;
+      bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      z-index: 60;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      background-color: var(--toast-bg);
+      color: var(--toast-ink);
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Keyframes */
+    @keyframes calmPulse {
+      0%, 100% { opacity: 0.16; transform: scale(1); }
+      50% { opacity: 0.36; transform: scale(1.035); }
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+
+    @keyframes overlayIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes tabFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Mobile App Shell (Centered Card on Desktop/Tablet, Full-Bleed on Phone) -->
+  <main id="app-shell">
+    <!-- 1. Minimal Top Bar -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="11" width="14" height="10" rx="2.5"></rect>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          </svg>
+        </div>
+        <span class="brand-title">FocusLock</span>
+      </div>
+
+      <div class="header-actions">
+        <div id="status-pill" class="status-pill">
+          <span id="status-dot" class="status-dot"></span>
+          <span id="status-text">Ready</span>
+        </div>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="theme-btn">
+          <svg aria-hidden="true" class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg aria-hidden="true" class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Main Content -->
+    <div class="main-scroll">
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: FOCUS TIMER                                        -->
+      <!-- ========================================================= -->
+      <section id="tab-focus" class="tab-section">
+        <!-- Circular Timer Ring -->
+        <div class="timer-wrap">
+          <div class="ring-container">
+            <div id="ring-pulse-bg" class="ring-pulse-bg"></div>
+
+            <svg aria-hidden="true" class="ring-svg" viewBox="0 0 240 240">
+              <circle cx="120" cy="120" r="104" class="ring-track"></circle>
+              <circle
+                id="timer-progress-ring"
+                cx="120"
+                cy="120"
+                r="104"
+                class="progress-ring-circle"
+                stroke-dasharray="653.45"
+                stroke-dashoffset="0"
+              ></circle>
+            </svg>
+
+            <div class="ring-center">
+              <span id="timer-label" class="timer-label">Study Session</span>
+              <div id="timer-display" aria-live="off" class="timer-display tabular-nums">25:00</div>
+              <span id="timer-blocked-summary" class="timer-summary">5 apps blocked</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Duration Presets & Strict Lock Info -->
+        <div id="setup-controls" class="stack-md">
+          <div class="preset-grid">
+            <button type="button" data-minutes="25" class="preset-btn is-selected">25m</button>
+            <button type="button" data-minutes="50" class="preset-btn">50m</button>
+            <button type="button" data-minutes="90" class="preset-btn">90m</button>
+            <button type="button" id="custom-preset-btn" class="preset-btn">Custom</button>
+          </div>
+
+          <div id="custom-time-box" class="custom-box hidden">
+            <label for="custom-minutes-input">Custom duration (min)</label>
+            <div class="custom-input-row">
+              <input id="custom-minutes-input" type="number" inputmode="numeric" min="1" max="240" value="45" class="custom-input tabular-nums" />
+              <button id="apply-custom-btn" type="button" class="btn-mini">Set</button>
+            </div>
+          </div>
+
+          <div class="strict-card">
+            <div class="strict-left">
+              <div class="strict-icon">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="strict-title">Strict Lock</div>
+                <div class="strict-sub">Apps unlock only when timer ends</div>
+              </div>
+            </div>
+            <span class="accent-badge">Always On</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions-wrap">
+          <button id="start-session-btn" type="button" class="btn-primary">
+            Start Focus Session
+          </button>
+
+          <div id="active-controls" class="stack-sm hidden">
+            <div class="locked-banner">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+              </svg>
+              <span>Locked until timer ends</span>
+            </div>
+
+            <div id="emergency-active-pill" class="emergency-pill hidden">
+              <div class="emergency-pill-left">
+                <span class="amber-dot"></span>
+                <span>Calls Allowed (Emergency)</span>
+              </div>
+              <button id="relock-calls-inline-btn" type="button" class="relock-inline">
+                Re-lock Calls
+              </button>
+            </div>
+
+            <button id="preview-block-btn" type="button" class="btn-secondary">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span>Preview Block Screen</span>
+            </button>
+
+            <button id="emergency-call-btn" type="button" class="btn-ghost">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span id="emergency-call-btn-label">Emergency Call</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: APPS LIST                                          -->
+      <!-- ========================================================= -->
+      <section id="tab-apps" class="tab-section stack-md hidden" style="padding-bottom: 16px;">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Blocked Apps</h2>
+            <p id="apps-counter-text" class="section-sub">5 apps selected to block</p>
+          </div>
+          <div id="apps-locked-badge" class="locked-chip hidden">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+            <span>Locked</span>
+          </div>
+        </div>
+
+        <form id="add-app-form" class="add-app-form" autocomplete="off">
+          <input
+            id="new-app-input"
+            type="text"
+            maxlength="32"
+            aria-label="Add or search apps"
+            placeholder="+ Add app (e.g. Telegram, Netflix)"
+            class="text-input"
+          />
+          <button id="add-app-btn" type="submit" class="add-btn">Add</button>
+        </form>
+
+        <div id="apps-list" class="card-list"></div>
+
+        <p id="apps-active-hint" class="hint-text hidden">
+          Tap any blocked app above to preview its lock screen.
+        </p>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: STATS                                              -->
+      <!-- ========================================================= -->
+      <section id="tab-stats" class="tab-section stack-md hidden" style="padding-bottom: 16px;">
+        <div>
+          <h2 class="section-title">Focus Insights</h2>
+          <p class="section-sub">Your distraction-free study progress</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Today</div>
+            <div id="stat-focus-time" class="stat-value tabular-nums">0m</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Sessions</div>
+            <div id="stat-sessions" class="stat-value tabular-nums">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Blocked</div>
+            <div id="stat-blocked" class="stat-value is-accent tabular-nums">0</div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <span class="chart-title">Last 7 Days</span>
+            <span class="chart-sub">Minutes focused</span>
+          </div>
+          <div id="weekly-chart" class="weekly-chart"></div>
+        </div>
+
+        <div class="stack-sm">
+          <div class="history-head">
+            <span class="chart-title">Recent Sessions</span>
+            <button id="clear-history-btn" type="button" class="reset-btn">Reset</button>
+          </div>
+          <div id="session-history-list" class="card-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3-Tab Minimal Bottom Navigation -->
+    <nav aria-label="Main navigation" class="bottom-nav">
+      <div class="nav-grid">
+        <button type="button" data-tab="focus" class="nav-tab is-active" aria-current="page">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 14"></polyline>
+          </svg>
+          <span>Focus</span>
+        </button>
+
+        <button type="button" data-tab="apps" class="nav-tab">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span>Apps</span>
+        </button>
+
+        <button type="button" data-tab="stats" class="nav-tab">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Stats</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- "APP BLOCKED" FROSTED GLASS OVERLAY MODAL                 -->
+    <!-- ========================================================= -->
+    <div id="block-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-app-title" class="full-overlay hidden">
+      <div style="height: 16px;"></div>
+
+      <div class="block-center">
+        <div class="block-icon-box">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="11" width="14" height="10" rx="2.5"></rect>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          </svg>
+        </div>
+
+        <h3 id="overlay-app-title" class="block-title">Instagram paused</h3>
+        <div id="overlay-remaining-time" class="block-countdown tabular-nums">24:52</div>
+      </div>
+
+      <div class="stack-sm">
+        <button id="back-to-study-btn" type="button" class="btn-primary">Back to Study</button>
+        <button id="overlay-emergency-btn" type="button" class="btn-text-subtle">Emergency Call</button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- EMERGENCY CALL-ONLY CONFIRMATION SHEET                    -->
+    <!-- ========================================================= -->
+    <div id="emergency-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="emergency-confirm-title" class="sheet-backdrop hidden">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <div class="amber-icon-box">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 id="emergency-confirm-title" class="sheet-title">Emergency Call</h3>
+            <p class="sheet-sub">Calls only. Other apps stay locked.</p>
+          </div>
+        </div>
+
+        <div class="stack-sm">
+          <button id="confirm-emergency-hold-btn" type="button" class="hold-gesture-btn hold-btn">
+            <span id="emergency-hold-fill" class="hold-fill"></span>
+            <span id="emergency-hold-label" class="hold-label">Hold 2s to Allow Calls</span>
+          </button>
+
+          <button id="cancel-emergency-confirm-btn" type="button" class="btn-text-subtle">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MINIMAL BUILT-IN EMERGENCY DIALER SHEET                   -->
+    <!-- ========================================================= -->
+    <div id="emergency-dialer-modal" role="dialog" aria-modal="true" aria-label="Emergency Dialer" class="full-overlay hidden">
+      <div class="dialer-top">
+        <span class="dialer-badge">
+          <span class="amber-dot"></span>
+          Emergency Calls Only
+        </span>
+        <button id="close-dialer-btn" type="button" class="dialer-done">Done</button>
+      </div>
+
+      <div class="dialer-screen">
+        <div class="dialer-caption">Other apps remain locked</div>
+        <div class="dialer-number-wrap">
+          <span id="dialer-display" class="dialer-number tabular-nums"></span>
+        </div>
+        <a id="quick-dial-112" href="tel:112" class="quick-112">
+          <span>Quick Dial 112 (Emergency)</span>
+        </a>
+      </div>
+
+      <div class="keypad">
+        <button type="button" data-digit="1" class="dial-key tabular-nums">1</button>
+        <button type="button" data-digit="2" class="dial-key tabular-nums">2</button>
+        <button type="button" data-digit="3" class="dial-key tabular-nums">3</button>
+        <button type="button" data-digit="4" class="dial-key tabular-nums">4</button>
+        <button type="button" data-digit="5" class="dial-key tabular-nums">5</button>
+        <button type="button" data-digit="6" class="dial-key tabular-nums">6</button>
+        <button type="button" data-digit="7" class="dial-key tabular-nums">7</button>
+        <button type="button" data-digit="8" class="dial-key tabular-nums">8</button>
+        <button type="button" data-digit="9" class="dial-key tabular-nums">9</button>
+        <button type="button" data-digit="+" class="dial-key tabular-nums">+</button>
+        <button type="button" data-digit="0" class="dial-key tabular-nums">0</button>
+        <button type="button" id="dial-backspace" class="dial-key" aria-label="Backspace">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+            <line x1="18" y1="9" x2="12" y2="15"></line>
+            <line x1="12" y1="9" x2="18" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="stack-sm">
+        <a id="dialer-call-link" href="tel:" class="btn-primary">
+          <svg aria-hidden="true" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>Call Now</span>
+        </a>
+        <button id="relock-calls-modal-btn" type="button" class="btn-text-subtle">
+          Re-lock Calls &amp; Return to Study
+        </button>
+      </div>
+    </div>
+
+    <!-- Subtle Inline Toast -->
+    <div id="toast" role="status" aria-live="polite" class="toast">Session completed</div>
+  </main>
+
+  <script>
+    /**
+     * FocusLock — Universal All-Device Study App Blocker (Sky Blue Edition)
+     * 100% Offline-Ready & Security-Hardened: Zero external CSS/Font dependencies.
+     * Supports:
+     *  - Native Android APK via window.AndroidBridge (Real App Blocking)
+     *  - iPhone / iPad PWA + Free iOS Shortcuts Automation (?blocked=Instagram)
+     *  - Windows / Mac / Linux / Tablet Desktop Web App
+     */
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'focuslock_state_v2';
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 104; // ~653.45
+      const EMERGENCY_HOLD_MS = 2000;
+      const MIN_DURATION = 1;
+      const MAX_DURATION = 240;
+      const MAX_SESSION_MS = MAX_DURATION * 60 * 1000;
+      const STRICT_DIAL_REGEX = /^\+?[0-9]{1,15}$/;
+
+      const hasAndroidBridge = () =>
+        typeof window.AndroidBridge !== 'undefined' && window.AndroidBridge !== null;
+
+      // Register offline Service Worker only on trusted HTTPS origins
+      if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+      }
+
+      // Prototype-free, frozen icon registry (prevents prototype pollution / XSS)
+      const APP_ICONS = Object.freeze(Object.assign(Object.create(null), {
+        instagram: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`,
+        youtube: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"></rect><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"></polygon></svg>`,
+        whatsapp: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>`,
+        snapchat: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3 0-5 2.2-5 5.5 0 1.4.2 2.4.2 2.9 0 .5-.7 1-1.5 1.2-.5.1-.7.5-.5.9.3.5 1.1.8 1.8.9-.2 1.1-1.3 2.1-2.5 2.5-.4.1-.5.6-.2.9.8.7 2.2.9 3.2 1 .4.1.6.4.8.8.4.7 1.3 1.4 3.7 1.4s3.3-.7 3.7-1.4c.2-.4.4-.7.8-.8 1-.1 2.4-.3 3.2-1 .3-.3.2-.8-.2-.9-1.2-.4-2.3-1.4-2.5-2.5.7-.1 1.5-.4 1.8-.9.2-.4 0-.8-.5-.9-.8-.2-1.5-.7-1.5-1.2 0-.5.2-1.5.2-2.9C17 5.2 15 3 12 3z"></path></svg>`,
+        x: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4L4 20"></path></svg>`,
+        games: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"></rect><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path></svg>`,
+        reddit: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"></circle><circle cx="9.5" cy="12.5" r="0.8" fill="currentColor"></circle><circle cx="14.5" cy="12.5" r="0.8" fill="currentColor"></circle><path d="M9.5 16c.8.6 1.6.9 2.5.9s1.7-.3 2.5-.9"></path><path d="M12 6l1.5-3 3 .8"></path></svg>`,
+        custom: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"></rect><circle cx="12" cy="12" r="2.5"></circle></svg>`,
+      }));
+
+      function getSafeIconSvg(iconKey) {
+        return Object.prototype.hasOwnProperty.call(APP_ICONS, iconKey)
+          ? APP_ICONS[iconKey]
+          : APP_ICONS.custom;
+      }
+
+      // Strip control characters and clamp length for safe display
+      function sanitizeLabel(value, maxLen) {
+        return String(value || '')
+          .replace(/[\u0000-\u001F\u007F]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, maxLen || 36);
+      }
+
+      // Strictly allow digits + optional leading '+' (blocks USSD/MMI * and # code injection)
+      function sanitizeDialNumber(value) {
+        const raw = String(value || '').trim();
+        const hasPlus = raw.startsWith('+');
+        const digits = raw.replace(/[^0-9]/g, '').slice(0, hasPlus ? 14 : 15);
+        return digits ? (hasPlus ? `+${digits}` : digits) : '';
+      }
+
+      function detectIconKey(pkgOrName) {
+        const s = String(pkgOrName || '').toLowerCase();
+        if (s.includes('instagram')) return 'instagram';
+        if (s.includes('youtube')) return 'youtube';
+        if (s.includes('whatsapp') || s.includes('telegram')) return 'whatsapp';
+        if (s.includes('snapchat')) return 'snapchat';
+        if (s.includes('twitter') || s === 'x' || s.includes('x (twitter)')) return 'x';
+        if (s.includes('reddit')) return 'reddit';
+        if (s.includes('game') || s.includes('pubg') || s.includes('bgmi') || s.includes('freefire') || s.includes('imobile')) return 'games';
+        return 'custom';
+      }
+
+      function isPopularDistraction(pkg) {
+        const p = String(pkg || '').toLowerCase();
+        return (
+          p.includes('instagram') ||
+          p.includes('youtube') ||
+          p.includes('whatsapp') ||
+          p.includes('snapchat') ||
+          p.includes('facebook') ||
+          p.includes('twitter') ||
+          p.includes('pubg') ||
+          p.includes('imobile') ||
+          p.includes('freefire') ||
+          p.includes('netflix') ||
+          p.includes('moj') ||
+          p.includes('sharechat')
+        );
+      }
+
+      function getLocalDateKey(dateObj) {
+        const d = dateObj || new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function createDefaultState() {
+        return {
+          theme: 'light',
+          durationMinutes: 25,
+          strictMode: true,
+          activeSession: null,
+          apps: [
+            { id: 'instagram', packageName: 'com.instagram.android', name: 'Instagram', icon: 'instagram', blocked: true },
+            { id: 'youtube', packageName: 'com.google.android.youtube', name: 'YouTube', icon: 'youtube', blocked: true },
+            { id: 'whatsapp', packageName: 'com.whatsapp', name: 'WhatsApp', icon: 'whatsapp', blocked: true },
+            { id: 'snapchat', packageName: 'com.snapchat.android', name: 'Snapchat', icon: 'snapchat', blocked: true },
+            { id: 'x', packageName: 'com.twitter.android', name: 'X (Twitter)', icon: 'x', blocked: false },
+            { id: 'games', packageName: 'com.pubg.imobile', name: 'BGMI / Games', icon: 'games', blocked: true },
+            { id: 'reddit', packageName: 'com.reddit.frontpage', name: 'Reddit', icon: 'reddit', blocked: false },
+          ],
+          stats: {
+            lastDate: getLocalDateKey(),
+            focusMinutesToday: 0,
+            sessionsCompleted: 0,
+            distractionsBlocked: 0,
+            weeklyMinutes: [0, 0, 0, 0, 0, 0, 0],
+            history: [],
+          },
+        };
+      }
+
+      function rolloverStatsIfNewDay(targetState) {
+        try {
+          const todayKey = getLocalDateKey();
+          const prevKey = targetState.stats.lastDate;
+          if (!prevKey || prevKey === todayKey) {
+            targetState.stats.lastDate = todayKey;
+            return targetState;
+          }
+
+          const prevDate = new Date(`${prevKey}T00:00:00`);
+          const todayDate = new Date(`${todayKey}T00:00:00`);
+          const diffDays = Math.round((todayDate - prevDate) / 86400000);
+
+          if (diffDays > 0) {
+            if (diffDays >= 7) {
+              targetState.stats.weeklyMinutes = [0, 0, 0, 0, 0, 0, 0];
+            } else {
+              const shifted = targetState.stats.weeklyMinutes.slice(diffDays);
+              while (shifted.length < 7) shifted.push(0);
+              targetState.stats.weeklyMinutes = shifted;
+            }
+            targetState.stats.focusMinutesToday = 0;
+            targetState.stats.lastDate = todayKey;
+          }
+        } catch (e) {
+          // Ignore date edge cases
+        }
+        return targetState;
+      }
+
+      function sanitizeState(raw) {
+        const fallback = createDefaultState();
+        if (!raw || typeof raw !== 'object') return fallback;
+
+        const theme = raw.theme === 'dark' ? 'dark' : 'light';
+        const parsedDuration = Number(raw.durationMinutes);
+        const durationMinutes =
+          Number.isFinite(parsedDuration) && parsedDuration >= MIN_DURATION && parsedDuration <= MAX_DURATION
+            ? Math.round(parsedDuration)
+            : fallback.durationMinutes;
+
+        let apps = fallback.apps;
+        if (Array.isArray(raw.apps) && raw.apps.length > 0) {
+          const validApps = raw.apps
+            .filter((item) => item && typeof item.id === 'string' && typeof item.name === 'string' && sanitizeLabel(item.name, 36))
+            .slice(0, 150)
+            .map((item) => {
+              const safeIcon = Object.prototype.hasOwnProperty.call(APP_ICONS, item.icon)
+                ? item.icon
+                : detectIconKey(item.packageName || item.name);
+              return {
+                id: sanitizeLabel(item.id, 128),
+                packageName: typeof item.packageName === 'string' ? sanitizeLabel(item.packageName, 128) : '',
+                name: sanitizeLabel(item.name, 36),
+                icon: safeIcon,
+                blocked: Boolean(item.blocked),
+                custom: Boolean(item.custom),
+              };
+            });
+          if (validApps.length > 0) apps = validApps;
+        }
+
+        // Anti-lockout guard: cap activeSession endTime to MAX_DURATION so tampered storage can never trap user
+        let activeSession = null;
+        if (raw.activeSession && typeof raw.activeSession === 'object') {
+          const rawEndTime = Number(raw.activeSession.endTime);
+          const rawTotalSec = Number(raw.activeSession.totalSeconds);
+          const rawDurMin = Number(raw.activeSession.durationMinutes);
+          const maxAllowedEnd = Date.now() + MAX_SESSION_MS;
+
+          if (
+            Number.isFinite(rawEndTime) &&
+            Number.isFinite(rawTotalSec) &&
+            rawTotalSec > 0 &&
+            Number.isFinite(rawDurMin) &&
+            rawDurMin >= MIN_DURATION
+          ) {
+            const safeDurMin = Math.max(MIN_DURATION, Math.min(MAX_DURATION, Math.round(rawDurMin)));
+            const safeTotalSec = Math.min(MAX_DURATION * 60, Math.max(60, Math.round(rawTotalSec)));
+            activeSession = {
+              endTime: Math.min(rawEndTime, maxAllowedEnd),
+              totalSeconds: safeTotalSec,
+              durationMinutes: safeDurMin,
+              emergencyCallsAllowed: Boolean(raw.activeSession.emergencyCallsAllowed),
+            };
+          }
+        }
+
+        const rawStats = raw.stats && typeof raw.stats === 'object' ? raw.stats : {};
+        let weeklyMinutes = fallback.stats.weeklyMinutes;
+        if (Array.isArray(rawStats.weeklyMinutes) && rawStats.weeklyMinutes.length === 7) {
+          weeklyMinutes = rawStats.weeklyMinutes.map((v) => {
+            const n = Number(v);
+            return Number.isFinite(n) && n >= 0 ? Math.round(n) : 0;
+          });
+        }
+
+        let history = fallback.stats.history;
+        if (Array.isArray(rawStats.history)) {
+          history = rawStats.history
+            .filter((h) => h && Number.isFinite(Number(h.duration)))
+            .slice(0, 12)
+            .map((h) => ({
+              duration: Math.max(1, Math.round(Number(h.duration))),
+              appsCount: Math.max(0, Math.round(Number(h.appsCount) || 0)),
+              timeLabel: typeof h.timeLabel === 'string' ? sanitizeLabel(h.timeLabel, 40) : 'Completed',
+              status: typeof h.status === 'string' ? sanitizeLabel(h.status, 20) : 'Completed',
+            }));
+        }
+
+        const safeNum = (val, def) => {
+          const n = Number(val);
+          return Number.isFinite(n) && n >= 0 ? Math.round(n) : def;
+        };
+
+        return rolloverStatsIfNewDay({
+          theme,
+          durationMinutes,
+          strictMode: true,
+          activeSession,
+          apps,
+          stats: {
+            lastDate: typeof rawStats.lastDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rawStats.lastDate)
+              ? rawStats.lastDate
+              : getLocalDateKey(),
+            focusMinutesToday: safeNum(rawStats.focusMinutesToday, fallback.stats.focusMinutesToday),
+            sessionsCompleted: safeNum(rawStats.sessionsCompleted, fallback.stats.sessionsCompleted),
+            distractionsBlocked: safeNum(rawStats.distractionsBlocked, fallback.stats.distractionsBlocked),
+            weeklyMinutes,
+            history,
+          },
+        });
+      }
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          return sanitizeState(JSON.parse(raw));
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      let state = loadState();
+
+      // Sync real installed apps inside Native Android APK
+      function syncNativeInstalledApps() {
+        if (!hasAndroidBridge() || typeof window.AndroidBridge.getInstalledApps !== 'function') {
+          return;
+        }
+        try {
+          const jsonStr = window.AndroidBridge.getInstalledApps();
+          const installed = JSON.parse(jsonStr);
+          if (!Array.isArray(installed) || installed.length === 0) return;
+
+          const existingByPkg = new Map();
+          state.apps.forEach((a) => {
+            if (a.packageName) existingByPkg.set(a.packageName, a);
+          });
+
+          const merged = installed
+            .filter((item) => item && item.packageName && item.name)
+            .slice(0, 150)
+            .map((item) => {
+              const pkg = sanitizeLabel(item.packageName, 128);
+              const prev = existingByPkg.get(pkg);
+              return {
+                id: pkg,
+                packageName: pkg,
+                name: sanitizeLabel(item.name, 36),
+                icon: detectIconKey(`${pkg} ${item.name}`),
+                blocked: prev ? Boolean(prev.blocked) : isPopularDistraction(pkg),
+                custom: false,
+              };
+            });
+
+          merged.sort((a, b) => {
+            if (a.blocked !== b.blocked) return a.blocked ? -1 : 1;
+            return a.name.localeCompare(b.name);
+          });
+
+          if (merged.length > 0) {
+            state.apps = merged;
+            saveState();
+          }
+        } catch (e) {
+          // Keep existing apps
+        }
+      }
+
+      // Runtime State
+      let isSessionActive = false;
+      let totalSeconds = state.durationMinutes * 60;
+      let remainingSeconds = totalSeconds;
+      let timerInterval = null;
+      let currentTab = 'focus';
+      let nativeSearchQuery = '';
+      let emergencyHoldFrame = null;
+      let emergencyHoldStart = 0;
+      let activeHoldPointerId = null;
+      let dialedNumber = '';
+      let resetArmed = false;
+      let resetArmTimer = null;
+      let toastTimeout = null;
+      let lastOverlayWasExternal = false;
+
+      // DOM Elements
+      const htmlEl = document.documentElement;
+      const metaThemeColor = document.getElementById('meta-theme-color');
+      const appleStatusBar = document.getElementById('apple-status-bar');
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const statusPill = document.getElementById('status-pill');
+      const statusDot = document.getElementById('status-dot');
+      const statusText = document.getElementById('status-text');
+
+      const timerRing = document.getElementById('timer-progress-ring');
+      const ringPulseBg = document.getElementById('ring-pulse-bg');
+      const timerDisplay = document.getElementById('timer-display');
+      const timerLabel = document.getElementById('timer-label');
+      const timerBlockedSummary = document.getElementById('timer-blocked-summary');
+
+      const setupControls = document.getElementById('setup-controls');
+      const activeControls = document.getElementById('active-controls');
+      const startSessionBtn = document.getElementById('start-session-btn');
+      const previewBlockBtn = document.getElementById('preview-block-btn');
+      const emergencyCallBtn = document.getElementById('emergency-call-btn');
+      const emergencyCallBtnLabel = document.getElementById('emergency-call-btn-label');
+      const emergencyActivePill = document.getElementById('emergency-active-pill');
+      const relockCallsInlineBtn = document.getElementById('relock-calls-inline-btn');
+
+      const presetBtns = document.querySelectorAll('.preset-btn[data-minutes]');
+      const customPresetBtn = document.getElementById('custom-preset-btn');
+      const customTimeBox = document.getElementById('custom-time-box');
+      const customMinutesInput = document.getElementById('custom-minutes-input');
+      const applyCustomBtn = document.getElementById('apply-custom-btn');
+
+      const appsListEl = document.getElementById('apps-list');
+      const appsCounterText = document.getElementById('apps-counter-text');
+      const appsLockedBadge = document.getElementById('apps-locked-badge');
+      const appsActiveHint = document.getElementById('apps-active-hint');
+      const addAppForm = document.getElementById('add-app-form');
+      const newAppInput = document.getElementById('new-app-input');
+      const addAppBtn = document.getElementById('add-app-btn');
+
+      const blockOverlay = document.getElementById('block-overlay');
+      const overlayAppTitle = document.getElementById('overlay-app-title');
+      const overlayRemainingTime = document.getElementById('overlay-remaining-time');
+      const backToStudyBtn = document.getElementById('back-to-study-btn');
+      const overlayEmergencyBtn = document.getElementById('overlay-emergency-btn');
+
+      const emergencyConfirmModal = document.getElementById('emergency-confirm-modal');
+      const confirmEmergencyHoldBtn = document.getElementById('confirm-emergency-hold-btn');
+      const emergencyHoldFill = document.getElementById('emergency-hold-fill');
+      const emergencyHoldLabel = document.getElementById('emergency-hold-label');
+      const cancelEmergencyConfirmBtn = document.getElementById('cancel-emergency-confirm-btn');
+
+      const emergencyDialerModal = document.getElementById('emergency-dialer-modal');
+      const closeDialerBtn = document.getElementById('close-dialer-btn');
+      const dialerDisplay = document.getElementById('dialer-display');
+      const dialerCallLink = document.getElementById('dialer-call-link');
+      const quickDial112 = document.getElementById('quick-dial-112');
+      const dialBackspaceBtn = document.getElementById('dial-backspace');
+      const relockCallsModalBtn = document.getElementById('relock-calls-modal-btn');
+      const dialKeys = document.querySelectorAll('.dial-key[data-digit]');
+
+      const statFocusTime = document.getElementById('stat-focus-time');
+      const statSessions = document.getElementById('stat-sessions');
+      const statBlocked = document.getElementById('stat-blocked');
+      const weeklyChart = document.getElementById('weekly-chart');
+      const sessionHistoryList = document.getElementById('session-history-list');
+      const clearHistoryBtn = document.getElementById('clear-history-btn');
+
+      const navTabs = document.querySelectorAll('.nav-tab');
+      const toastEl = document.getElementById('toast');
+
+      // ---------------------------------------------------------
+      // Helpers
+      // ---------------------------------------------------------
+      function formatTime(seconds) {
+        const safe = Math.max(0, Math.floor(seconds));
+        const m = Math.floor(safe / 60);
+        const s = safe % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function formatMinutesReadable(mins) {
+        const safe = Math.max(0, Math.round(mins));
+        if (safe < 60) return `${safe}m`;
+        const h = Math.floor(safe / 60);
+        const m = safe % 60;
+        return m === 0 ? `${h}h` : `${h}h ${m}m`;
+      }
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.remove('is-visible');
+        }, 2400);
+      }
+
+      function gentleVibrate(pattern) {
+        try {
+          if (navigator && typeof navigator.vibrate === 'function') {
+            navigator.vibrate(pattern);
+          }
+        } catch (e) {}
+      }
+
+      function getBlockedApps() {
+        return state.apps.filter((a) => a.blocked);
+      }
+
+      function getBlockedPackages() {
+        return getBlockedApps().map((a) => a.packageName || a.id).filter(Boolean);
+      }
+
+      function isModalOpen(el) {
+        return !el.classList.contains('hidden');
+      }
+
+      // ---------------------------------------------------------
+      // Theme
+      // ---------------------------------------------------------
+      function applyTheme() {
+        const isDark = state.theme === 'dark';
+        htmlEl.classList.toggle('dark', isDark);
+        htmlEl.classList.toggle('light', !isDark);
+
+        if (metaThemeColor) {
+          metaThemeColor.setAttribute('content', isDark ? '#08101A' : '#F3F9FF');
+        }
+        if (appleStatusBar) {
+          appleStatusBar.setAttribute('content', isDark ? 'black-translucent' : 'default');
+        }
+        if (hasAndroidBridge() && typeof window.AndroidBridge.setDarkStatusBar === 'function') {
+          try {
+            window.AndroidBridge.setDarkStatusBar(isDark);
+          } catch (e) {}
+        }
+        updateTimerVisuals();
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      });
+
+      // ---------------------------------------------------------
+      // Navigation Tabs
+      // ---------------------------------------------------------
+      function switchTab(tabName) {
+        const sections = {
+          focus: document.getElementById('tab-focus'),
+          apps: document.getElementById('tab-apps'),
+          stats: document.getElementById('tab-stats'),
+        };
+        if (!sections[tabName]) return;
+        currentTab = tabName;
+
+        Object.entries(sections).forEach(([key, el]) => {
+          el.classList.toggle('hidden', key !== tabName);
+        });
+
+        navTabs.forEach((btn) => {
+          const active = btn.dataset.tab === tabName;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-current', active ? 'page' : 'false');
+        });
+
+        if (tabName === 'stats') {
+          rolloverStatsIfNewDay(state);
+          renderStats();
+        }
+        if (tabName === 'apps') renderApps();
+      }
+
+      navTabs.forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // ---------------------------------------------------------
+      // Timer & Presets
+      // ---------------------------------------------------------
+      function updatePresetStyles() {
+        const isStandard = [25, 50, 90].includes(state.durationMinutes);
+        presetBtns.forEach((btn) => {
+          const mins = Number(btn.dataset.minutes);
+          btn.classList.toggle('is-selected', mins === state.durationMinutes);
+        });
+
+        if (!isStandard) {
+          customPresetBtn.classList.add('is-selected');
+          customPresetBtn.textContent = `${state.durationMinutes}m`;
+        } else {
+          customPresetBtn.classList.remove('is-selected');
+          customPresetBtn.textContent = 'Custom';
+        }
+      }
+
+      function setDuration(mins) {
+        if (isSessionActive) return;
+        state.durationMinutes = Math.max(MIN_DURATION, Math.min(MAX_DURATION, Math.round(mins)));
+        totalSeconds = state.durationMinutes * 60;
+        remainingSeconds = totalSeconds;
+        saveState();
+        updatePresetStyles();
+        updateTimerVisuals();
+      }
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          customTimeBox.classList.add('hidden');
+          setDuration(Number(btn.dataset.minutes));
+        });
+      });
+
+      customPresetBtn.addEventListener('click', () => {
+        if (isSessionActive) return;
+        const willOpen = customTimeBox.classList.contains('hidden');
+        customTimeBox.classList.toggle('hidden', !willOpen);
+        if (willOpen) {
+          customMinutesInput.value = state.durationMinutes;
+          customMinutesInput.focus();
+          customMinutesInput.select();
+        }
+      });
+
+      applyCustomBtn.addEventListener('click', () => {
+        const val = parseInt(customMinutesInput.value, 10);
+        if (isNaN(val) || val < MIN_DURATION || val > MAX_DURATION) {
+          showToast(`Enter ${MIN_DURATION} to ${MAX_DURATION} minutes`);
+          customMinutesInput.focus();
+          return;
+        }
+        setDuration(val);
+        customTimeBox.classList.add('hidden');
+        showToast(`Timer set to ${val}m`);
+      });
+
+      customMinutesInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          applyCustomBtn.click();
+        }
+      });
+
+      function updateEmergencyUI() {
+        const callsAllowed = Boolean(isSessionActive && state.activeSession && state.activeSession.emergencyCallsAllowed);
+        emergencyActivePill.classList.toggle('hidden', !callsAllowed);
+        emergencyCallBtnLabel.textContent = callsAllowed ? 'Open Emergency Dialer' : 'Emergency Call';
+      }
+
+      function updateTimerVisuals() {
+        const clampedRemaining = Math.min(totalSeconds, Math.max(0, remainingSeconds));
+        const formatted = formatTime(clampedRemaining);
+
+        timerDisplay.textContent = formatted;
+        overlayRemainingTime.textContent = formatted;
+        document.title = isSessionActive ? `${formatted} · FocusLock` : 'FocusLock — Minimal Study App Blocker';
+
+        const blockedCount = getBlockedApps().length;
+        timerBlockedSummary.textContent = blockedCount === 1 ? '1 app blocked' : `${blockedCount} apps blocked`;
+
+        const progress = totalSeconds > 0 ? Math.min(1, Math.max(0, clampedRemaining / totalSeconds)) : 0;
+        const offset = RING_CIRCUMFERENCE * (1 - progress);
+        timerRing.style.strokeDasharray = `${RING_CIRCUMFERENCE}`;
+        timerRing.style.strokeDashoffset = `${offset}`;
+
+        const isDark = state.theme === 'dark';
+        if (isSessionActive) {
+          timerRing.style.stroke = isDark ? '#38BDF8' : '#0EA5E9';
+          ringPulseBg.classList.add('is-active');
+          timerLabel.textContent = 'Focusing';
+          statusPill.classList.add('is-blocking');
+          statusDot.classList.add('is-blocking');
+          statusText.textContent = 'Blocking';
+        } else {
+          timerRing.style.stroke = isDark ? '#38BDF8' : '#0284C7';
+          ringPulseBg.classList.remove('is-active');
+          timerLabel.textContent = 'Study Session';
+          statusPill.classList.remove('is-blocking');
+          statusDot.classList.remove('is-blocking');
+          statusText.textContent = 'Ready';
+        }
+      }
+
+      // ---------------------------------------------------------
+      // Strict No-Early-Unlock Session Engine
+      // ---------------------------------------------------------
+      function syncTimerTick() {
+        if (!state.activeSession) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          return;
+        }
+        const secsLeft = Math.ceil((state.activeSession.endTime - Date.now()) / 1000);
+        if (secsLeft <= 0) {
+          completeSession();
+        } else {
+          remainingSeconds = Math.min(totalSeconds, secsLeft);
+          updateTimerVisuals();
+        }
+      }
+
+      function beginCountdownLoop() {
+        clearInterval(timerInterval);
+        timerInterval = setInterval(syncTimerTick, 500);
+      }
+
+      function applyActiveSessionUI() {
+        customTimeBox.classList.add('hidden');
+        setupControls.classList.add('hidden');
+        startSessionBtn.classList.add('hidden');
+        activeControls.classList.remove('hidden');
+        updateEmergencyUI();
+        updateTimerVisuals();
+        renderApps();
+      }
+
+      function startSession() {
+        if (isSessionActive || state.activeSession) return;
+
+        if (getBlockedApps().length === 0) {
+          showToast('Select at least 1 app to block');
+          switchTab('apps');
+          return;
+        }
+
+        if (hasAndroidBridge() && typeof window.AndroidBridge.isAccessibilityEnabled === 'function') {
+          try {
+            if (!window.AndroidBridge.isAccessibilityEnabled()) {
+              showToast('Enable FocusLock in Accessibility Settings');
+              if (typeof window.AndroidBridge.openAccessibilitySettings === 'function') {
+                window.AndroidBridge.openAccessibilitySettings();
+              }
+              return;
+            }
+          } catch (e) {}
+        }
+
+        rolloverStatsIfNewDay(state);
+
+        isSessionActive = true;
+        totalSeconds = state.durationMinutes * 60;
+        remainingSeconds = totalSeconds;
+        const endTime = Date.now() + totalSeconds * 1000;
+
+        state.activeSession = {
+          endTime,
+          totalSeconds,
+          durationMinutes: state.durationMinutes,
+          emergencyCallsAllowed: false,
+        };
+        saveState();
+
+        if (hasAndroidBridge() && typeof window.AndroidBridge.startFocusLock === 'function') {
+          try {
+            window.AndroidBridge.startFocusLock(endTime, JSON.stringify(getBlockedPackages()));
+          } catch (e) {}
+        }
+
+        applyActiveSessionUI();
+        beginCountdownLoop();
+        gentleVibrate(25);
+      }
+
+      function completeSession() {
+        if (!state.activeSession && !isSessionActive) return;
+
+        clearInterval(timerInterval);
+        timerInterval = null;
+
+        const completedSession = state.activeSession;
+        const mins = completedSession ? completedSession.durationMinutes : state.durationMinutes;
+
+        isSessionActive = false;
+        state.activeSession = null;
+
+        if (hasAndroidBridge() && typeof window.AndroidBridge.stopFocusLock === 'function') {
+          try {
+            window.AndroidBridge.stopFocusLock();
+          } catch (e) {}
+        }
+
+        rolloverStatsIfNewDay(state);
+
+        state.stats.focusMinutesToday += mins;
+        state.stats.sessionsCompleted += 1;
+        state.stats.weeklyMinutes[6] = (state.stats.weeklyMinutes[6] || 0) + mins;
+
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        state.stats.history.unshift({
+          duration: mins,
+          appsCount: getBlockedApps().length,
+          timeLabel: `Today, ${timeStr}`,
+          status: 'Completed',
+        });
+        if (state.stats.history.length > 12) state.stats.history.pop();
+        saveState();
+
+        resetSessionUI();
+        gentleVibrate([70, 50, 70]);
+        showToast(`Time's up! ${mins}m session completed`);
+      }
+
+      function resetSessionUI() {
+        remainingSeconds = state.durationMinutes * 60;
+        totalSeconds = remainingSeconds;
+        setupControls.classList.remove('hidden');
+        startSessionBtn.classList.remove('hidden');
+        activeControls.classList.add('hidden');
+        closeBlockOverlay();
+        closeEmergencyConfirm();
+        closeEmergencyDialer();
+        updateEmergencyUI();
+        updateTimerVisuals();
+        renderApps();
+        renderStats();
+      }
+
+      function restoreActiveSession() {
+        if (!state.activeSession || !state.activeSession.endTime) {
+          if (isSessionActive) {
+            isSessionActive = false;
+            clearInterval(timerInterval);
+            timerInterval = null;
+            resetSessionUI();
+          }
+          return;
+        }
+
+        const secsLeft = Math.ceil((state.activeSession.endTime - Date.now()) / 1000);
+        if (secsLeft <= 0) {
+          completeSession();
+          return;
+        }
+
+        isSessionActive = true;
+        totalSeconds = state.activeSession.totalSeconds;
+        remainingSeconds = Math.min(totalSeconds, secsLeft);
+
+        if (hasAndroidBridge() && typeof window.AndroidBridge.startFocusLock === 'function') {
+          try {
+            window.AndroidBridge.startFocusLock(
+              state.activeSession.endTime,
+              JSON.stringify(getBlockedPackages())
+            );
+            if (typeof window.AndroidBridge.setEmergencyCallsAllowed === 'function') {
+              window.AndroidBridge.setEmergencyCallsAllowed(
+                Boolean(state.activeSession.emergencyCallsAllowed)
+              );
+            }
+          } catch (e) {}
+        }
+
+        applyActiveSessionUI();
+        beginCountdownLoop();
+      }
+
+      startSessionBtn.addEventListener('click', startSession);
+
+      // Handle iPhone Shortcuts / Universal URL Trigger: ?blocked=Instagram
+      function handleUrlBlockTrigger() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          let blockedName = params.get('blocked');
+
+          if (!blockedName && window.location.hash.startsWith('#blocked=')) {
+            blockedName = decodeURIComponent(window.location.hash.slice('#blocked='.length));
+          }
+
+          if (!blockedName) return;
+
+          const cleanName = sanitizeLabel(blockedName, 32) || 'App';
+
+          // Clean URL so refresh doesn't re-trigger
+          if (window.location.protocol !== 'file:' && window.history && window.history.replaceState) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+          }
+
+          if (state.activeSession) {
+            syncTimerTick();
+            if (isSessionActive) {
+              state.stats.distractionsBlocked += 1;
+              saveState();
+              renderStats();
+              openBlockOverlay(cleanName, true);
+            }
+          }
+        } catch (e) {}
+      }
+
+      // Immediately resync countdown when returning from phone sleep or background tab
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          if (state.activeSession) {
+            syncTimerTick();
+          } else {
+            rolloverStatsIfNewDay(state);
+            if (currentTab === 'stats') renderStats();
+          }
+        }
+      });
+
+      window.addEventListener('focus', () => {
+        if (state.activeSession) syncTimerTick();
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key !== STORAGE_KEY) return;
+        state = loadState();
+        applyTheme();
+        updatePresetStyles();
+        restoreActiveSession();
+        renderApps();
+        renderStats();
+      });
+
+      // Hardened non-writable Native Android callback
+      const nativeBlockedHandler = function (appName) {
+        if (!state.activeSession) return;
+        syncTimerTick();
+        if (!isSessionActive) return;
+        const safeName = sanitizeLabel(appName, 32) || 'App';
+        state.stats.distractionsBlocked += 1;
+        saveState();
+        renderStats();
+        openBlockOverlay(safeName, true);
+      };
+
+      try {
+        Object.defineProperty(window, 'onNativeAppBlocked', {
+          value: nativeBlockedHandler,
+          writable: false,
+          configurable: false,
+        });
+      } catch (e) {
+        window.onNativeAppBlocked = nativeBlockedHandler;
+      }
+
+      // ---------------------------------------------------------
+      // Emergency Call-Only Flow
+      // ---------------------------------------------------------
+      function openEmergencyConfirm() {
+        if (!isSessionActive) return;
+        if (state.activeSession && state.activeSession.emergencyCallsAllowed) {
+          openEmergencyDialer();
+          return;
+        }
+        emergencyHoldFill.style.width = '0%';
+        emergencyHoldLabel.textContent = 'Hold 2s to Allow Calls';
+        emergencyConfirmModal.classList.remove('hidden');
+      }
+
+      function closeEmergencyConfirm() {
+        stopEmergencyHold();
+        emergencyConfirmModal.classList.add('hidden');
+      }
+
+      function startEmergencyHold(e) {
+        if (e) e.preventDefault();
+        if (!isSessionActive || emergencyHoldFrame) return;
+
+        if (e && typeof e.pointerId === 'number' && confirmEmergencyHoldBtn.setPointerCapture) {
+          try {
+            confirmEmergencyHoldBtn.setPointerCapture(e.pointerId);
+            activeHoldPointerId = e.pointerId;
+          } catch (err) {
+            activeHoldPointerId = null;
+          }
+        }
+
+        emergencyHoldStart = performance.now();
+
+        function tick(now) {
+          const elapsed = now - emergencyHoldStart;
+          const pct = Math.min(100, (elapsed / EMERGENCY_HOLD_MS) * 100);
+          emergencyHoldFill.style.width = `${pct}%`;
+
+          const remainingSec = Math.max(0.1, (EMERGENCY_HOLD_MS - elapsed) / 1000).toFixed(1);
+          emergencyHoldLabel.textContent = `Keep holding (${remainingSec}s)...`;
+
+          if (elapsed >= EMERGENCY_HOLD_MS) {
+            stopEmergencyHold();
+            if (state.activeSession) {
+              state.activeSession.emergencyCallsAllowed = true;
+              saveState();
+            }
+            if (hasAndroidBridge() && typeof window.AndroidBridge.setEmergencyCallsAllowed === 'function') {
+              try {
+                window.AndroidBridge.setEmergencyCallsAllowed(true);
+              } catch (err) {}
+            }
+            closeEmergencyConfirm();
+            closeBlockOverlay();
+            updateEmergencyUI();
+            openEmergencyDialer();
+            gentleVibrate(40);
+            showToast('Emergency calls enabled');
+            return;
+          }
+
+          emergencyHoldFrame = requestAnimationFrame(tick);
+        }
+
+        emergencyHoldFrame = requestAnimationFrame(tick);
+      }
+
+      function stopEmergencyHold() {
+        if (emergencyHoldFrame) {
+          cancelAnimationFrame(emergencyHoldFrame);
+          emergencyHoldFrame = null;
+        }
+        if (activeHoldPointerId !== null && confirmEmergencyHoldBtn.releasePointerCapture) {
+          try {
+            confirmEmergencyHoldBtn.releasePointerCapture(activeHoldPointerId);
+          } catch (err) {}
+          activeHoldPointerId = null;
+        }
+        emergencyHoldFill.style.width = '0%';
+        emergencyHoldLabel.textContent = 'Hold 2s to Allow Calls';
+      }
+
+      function updateDialerDisplay() {
+        const safeDial = sanitizeDialNumber(dialedNumber);
+        if (safeDial) {
+          dialerDisplay.textContent = safeDial;
+          dialerDisplay.classList.remove('is-placeholder');
+          dialerCallLink.setAttribute('href', `tel:${safeDial}`);
+        } else {
+          dialerDisplay.textContent = 'Enter number';
+          dialerDisplay.classList.add('is-placeholder');
+          dialerCallLink.setAttribute('href', 'tel:');
+        }
+      }
+
+      function openEmergencyDialer() {
+        if (!isSessionActive) return;
+        dialedNumber = '';
+        updateDialerDisplay();
+        emergencyDialerModal.classList.remove('hidden');
+      }
+
+      function closeEmergencyDialer() {
+        emergencyDialerModal.classList.add('hidden');
+      }
+
+      function relockCalls() {
+        if (state.activeSession) {
+          state.activeSession.emergencyCallsAllowed = false;
+          saveState();
+        }
+        if (hasAndroidBridge() && typeof window.AndroidBridge.setEmergencyCallsAllowed === 'function') {
+          try {
+            window.AndroidBridge.setEmergencyCallsAllowed(false);
+          } catch (e) {}
+        }
+        closeEmergencyDialer();
+        updateEmergencyUI();
+        showToast('Calls re-locked');
+      }
+
+      function appendDialDigit(digit) {
+        if (dialedNumber.length >= 15) return;
+        if (digit === '+' && dialedNumber.length > 0) return;
+        dialedNumber += digit;
+        updateDialerDisplay();
+      }
+
+      function triggerCall(numberStr) {
+        const cleanNum = sanitizeDialNumber(numberStr);
+        if (!cleanNum || !STRICT_DIAL_REGEX.test(cleanNum)) {
+          showToast('Enter a valid number');
+          return false;
+        }
+        if (hasAndroidBridge() && typeof window.AndroidBridge.openDialer === 'function') {
+          try {
+            window.AndroidBridge.openDialer(cleanNum);
+            return true;
+          } catch (e) {}
+        }
+        return false;
+      }
+
+      emergencyCallBtn.addEventListener('click', openEmergencyConfirm);
+      overlayEmergencyBtn.addEventListener('click', openEmergencyConfirm);
+      cancelEmergencyConfirmBtn.addEventListener('click', closeEmergencyConfirm);
+      emergencyConfirmModal.addEventListener('click', (e) => {
+        if (e.target === emergencyConfirmModal) closeEmergencyConfirm();
+      });
+
+      confirmEmergencyHoldBtn.addEventListener('pointerdown', startEmergencyHold);
+      confirmEmergencyHoldBtn.addEventListener('pointerup', stopEmergencyHold);
+      confirmEmergencyHoldBtn.addEventListener('pointercancel', stopEmergencyHold);
+      confirmEmergencyHoldBtn.addEventListener('lostpointercapture', stopEmergencyHold);
+      confirmEmergencyHoldBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+      confirmEmergencyHoldBtn.addEventListener('keydown', (e) => {
+        if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) startEmergencyHold(e);
+      });
+      confirmEmergencyHoldBtn.addEventListener('keyup', (e) => {
+        if (e.key === ' ' || e.key === 'Enter') stopEmergencyHold();
+      });
+
+      closeDialerBtn.addEventListener('click', closeEmergencyDialer);
+      relockCallsModalBtn.addEventListener('click', relockCalls);
+      relockCallsInlineBtn.addEventListener('click', relockCalls);
+
+      dialKeys.forEach((btn) => {
+        btn.addEventListener('click', () => appendDialDigit(btn.dataset.digit));
+      });
+
+      dialBackspaceBtn.addEventListener('click', () => {
+        dialedNumber = dialedNumber.slice(0, -1);
+        updateDialerDisplay();
+      });
+
+      dialerCallLink.addEventListener('click', (e) => {
+        const cleanNum = sanitizeDialNumber(dialedNumber);
+        if (!cleanNum) {
+          e.preventDefault();
+          showToast('Enter a number first');
+          return;
+        }
+        if (hasAndroidBridge()) {
+          e.preventDefault();
+          triggerCall(cleanNum);
+        }
+      });
+
+      quickDial112.addEventListener('click', (e) => {
+        if (hasAndroidBridge()) {
+          e.preventDefault();
+          triggerCall('112');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (isModalOpen(emergencyConfirmModal)) closeEmergencyConfirm();
+          else if (isModalOpen(emergencyDialerModal)) closeEmergencyDialer();
+          else if (!customTimeBox.classList.contains('hidden')) customTimeBox.classList.add('hidden');
+          return;
+        }
+
+        if (isModalOpen(emergencyDialerModal)) {
+          if (/^[0-9+]$/.test(e.key)) {
+            e.preventDefault();
+            appendDialDigit(e.key);
+          } else if (e.key === 'Backspace') {
+            e.preventDefault();
+            dialedNumber = dialedNumber.slice(0, -1);
+            updateDialerDisplay();
+          }
+        }
+      });
+
+      // ---------------------------------------------------------
+      // "App Blocked" Frosted Overlay
+      // ---------------------------------------------------------
+      function openBlockOverlay(appName, fromExternal) {
+        if (!isSessionActive) return;
+        lastOverlayWasExternal = Boolean(fromExternal);
+        const blocked = getBlockedApps();
+        const targetName =
+          appName ||
+          (blocked.length > 0
+            ? blocked[Math.floor(Math.random() * blocked.length)].name
+            : 'Instagram');
+        overlayAppTitle.textContent = `${targetName} paused`;
+        overlayRemainingTime.textContent = formatTime(remainingSeconds);
+        blockOverlay.classList.remove('hidden');
+      }
+
+      function closeBlockOverlay() {
+        blockOverlay.classList.add('hidden');
+      }
+
+      previewBlockBtn.addEventListener('click', () => openBlockOverlay(null, false));
+
+      backToStudyBtn.addEventListener('click', () => {
+        if (!lastOverlayWasExternal) {
+          state.stats.distractionsBlocked += 1;
+          saveState();
+          renderStats();
+        }
+        lastOverlayWasExternal = false;
+        closeBlockOverlay();
+        showToast('Stay focused');
+      });
+
+      // ---------------------------------------------------------
+      // Apps List
+      // ---------------------------------------------------------
+      function configureAppsInputMode() {
+        if (hasAndroidBridge()) {
+          newAppInput.placeholder = 'Search installed apps...';
+          addAppBtn.textContent = 'Clear';
+        } else {
+          newAppInput.placeholder = '+ Add app (e.g. Telegram, Netflix)';
+          addAppBtn.textContent = 'Add';
+        }
+      }
+
+      function renderApps() {
+        configureAppsInputMode();
+        const blockedCount = getBlockedApps().length;
+        appsCounterText.textContent =
+          blockedCount === 1 ? '1 app selected to block' : `${blockedCount} apps selected to block`;
+
+        appsLockedBadge.classList.toggle('hidden', !isSessionActive);
+        appsActiveHint.classList.toggle('hidden', !isSessionActive);
+
+        if (!hasAndroidBridge()) {
+          newAppInput.disabled = isSessionActive;
+          addAppBtn.disabled = isSessionActive;
+        } else {
+          newAppInput.disabled = false;
+          addAppBtn.disabled = false;
+        }
+
+        const query = hasAndroidBridge() ? nativeSearchQuery.trim().toLowerCase() : '';
+        const visibleApps = query
+          ? state.apps.filter((a) => a.name.toLowerCase().includes(query))
+          : state.apps;
+
+        appsListEl.innerHTML = '';
+
+        if (visibleApps.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-row';
+          empty.textContent = 'No matching apps found.';
+          appsListEl.appendChild(empty);
+          return;
+        }
+
+        visibleApps.forEach((app) => {
+          const row = document.createElement('div');
+          row.className = `app-row${isSessionActive && app.blocked ? ' is-clickable' : ''}`;
+
+          if (isSessionActive && app.blocked) {
+            row.addEventListener('click', () => openBlockOverlay(app.name, false));
+          }
+
+          const left = document.createElement('div');
+          left.className = 'app-row-left';
+
+          const iconBox = document.createElement('div');
+          iconBox.className = `app-icon-box${app.blocked ? ' is-blocked' : ''}`;
+          iconBox.innerHTML = getSafeIconSvg(app.icon);
+
+          const meta = document.createElement('div');
+          meta.className = 'app-meta';
+
+          const nameEl = document.createElement('div');
+          nameEl.className = 'app-name';
+          nameEl.textContent = app.name;
+
+          const subEl = document.createElement('div');
+          subEl.className = 'app-status';
+          subEl.textContent = app.blocked
+            ? isSessionActive
+              ? 'Blocked · Tap to preview'
+              : 'Will be blocked'
+            : 'Allowed';
+
+          meta.appendChild(nameEl);
+          meta.appendChild(subEl);
+          left.appendChild(iconBox);
+          left.appendChild(meta);
+
+          const right = document.createElement('div');
+          right.className = 'app-row-right';
+
+          if (app.custom && !isSessionActive) {
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'remove-app-btn';
+            removeBtn.setAttribute('aria-label', `Remove ${app.name}`);
+            removeBtn.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+            removeBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              state.apps = state.apps.filter((a) => a.id !== app.id);
+              saveState();
+              renderApps();
+              updateTimerVisuals();
+            });
+            right.appendChild(removeBtn);
+          }
+
+          const toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.disabled = isSessionActive;
+          toggleBtn.setAttribute('role', 'switch');
+          toggleBtn.setAttribute('aria-checked', String(app.blocked));
+          toggleBtn.setAttribute('aria-label', `Block ${app.name}`);
+          toggleBtn.className = `switch-btn${app.blocked ? ' is-on' : ''}${isSessionActive ? ' is-locked' : ''}`;
+
+          const thumb = document.createElement('span');
+          thumb.className = 'switch-thumb';
+          toggleBtn.appendChild(thumb);
+
+          toggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isSessionActive) return;
+            app.blocked = !app.blocked;
+            saveState();
+            renderApps();
+            updateTimerVisuals();
+          });
+
+          right.appendChild(toggleBtn);
+          row.appendChild(left);
+          row.appendChild(right);
+          appsListEl.appendChild(row);
+        });
+      }
+
+      newAppInput.addEventListener('input', () => {
+        if (hasAndroidBridge()) {
+          nativeSearchQuery = newAppInput.value;
+          renderApps();
+        }
+      });
+
+      addAppForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        if (hasAndroidBridge()) {
+          nativeSearchQuery = '';
+          newAppInput.value = '';
+          renderApps();
+          return;
+        }
+
+        if (isSessionActive) {
+          showToast('Cannot edit apps during a session');
+          return;
+        }
+
+        const name = sanitizeLabel(newAppInput.value, 32);
+        if (!name) return;
+
+        if (state.apps.length >= 30) {
+          showToast('Maximum 30 apps reached');
+          return;
+        }
+
+        const exists = state.apps.some((a) => a.name.toLowerCase() === name.toLowerCase());
+        if (exists) {
+          showToast(`${name} is already in your list`);
+          return;
+        }
+
+        state.apps.unshift({
+          id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          packageName: '',
+          name,
+          icon: detectIconKey(name),
+          blocked: true,
+          custom: true,
+        });
+        newAppInput.value = '';
+        saveState();
+        renderApps();
+        updateTimerVisuals();
+        showToast(`${name} added to block list`);
+      });
+
+      // ---------------------------------------------------------
+      // Stats & History
+      // ---------------------------------------------------------
+      function renderStats() {
+        statFocusTime.textContent = formatMinutesReadable(state.stats.focusMinutesToday);
+        statSessions.textContent = String(state.stats.sessionsCompleted);
+        statBlocked.textContent = String(state.stats.distractionsBlocked);
+
+        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const todayIdx = new Date().getDay();
+        const weekly =
+          Array.isArray(state.stats.weeklyMinutes) && state.stats.weeklyMinutes.length === 7
+            ? state.stats.weeklyMinutes
+            : [0, 0, 0, 0, 0, 0, 0];
+        const maxVal = Math.max(...weekly, 30);
+
+        weeklyChart.innerHTML = '';
+        weekly.forEach((mins, idx) => {
+          const dayOffset = 6 - idx;
+          const label = idx === 6 ? 'Today' : dayNames[(todayIdx - dayOffset + 7) % 7];
+          const heightPct = Math.max(8, Math.round((mins / maxVal) * 100));
+          const isToday = idx === 6;
+
+          const col = document.createElement('div');
+          col.className = 'chart-col';
+
+          const track = document.createElement('div');
+          track.className = 'chart-track';
+
+          const bar = document.createElement('div');
+          bar.title = `${label}: ${mins}m`;
+          bar.style.height = `${heightPct}%`;
+          bar.className = `chart-bar${isToday ? ' is-today' : mins > 0 ? ' has-val' : ''}`;
+
+          const dayLabel = document.createElement('span');
+          dayLabel.className = `chart-day${isToday ? ' is-today' : ''}`;
+          dayLabel.textContent = label;
+
+          track.appendChild(bar);
+          col.appendChild(track);
+          col.appendChild(dayLabel);
+          weeklyChart.appendChild(col);
+        });
+
+        sessionHistoryList.innerHTML = '';
+        if (!Array.isArray(state.stats.history) || state.stats.history.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-row';
+          empty.textContent = 'No completed study sessions yet.';
+          sessionHistoryList.appendChild(empty);
+          return;
+        }
+
+        state.stats.history.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'history-row';
+
+          const left = document.createElement('div');
+          const title = document.createElement('div');
+          title.className = 'history-title';
+          title.textContent = `${item.duration}m Study Session`;
+
+          const meta = document.createElement('div');
+          meta.className = 'history-meta';
+          meta.textContent = `${item.timeLabel} · ${item.appsCount} apps blocked`;
+
+          left.appendChild(title);
+          left.appendChild(meta);
+
+          const badge = document.createElement('span');
+          badge.className = 'accent-badge';
+          badge.textContent = item.status || 'Completed';
+
+          row.appendChild(left);
+          row.appendChild(badge);
+          sessionHistoryList.appendChild(row);
+        });
+      }
+
+      function disarmResetButton() {
+        resetArmed = false;
+        clearTimeout(resetArmTimer);
+        clearHistoryBtn.textContent = 'Reset';
+        clearHistoryBtn.classList.remove('is-armed');
+      }
+
+      clearHistoryBtn.addEventListener('click', () => {
+        if (!resetArmed) {
+          resetArmed = true;
+          clearHistoryBtn.textContent = 'Tap again to reset';
+          clearHistoryBtn.classList.add('is-armed');
+          clearTimeout(resetArmTimer);
+          resetArmTimer = setTimeout(disarmResetButton, 3000);
+          return;
+        }
+
+        disarmResetButton();
+        state.stats = {
+          lastDate: getLocalDateKey(),
+          focusMinutesToday: 0,
+          sessionsCompleted: 0,
+          distractionsBlocked: 0,
+          weeklyMinutes: [0, 0, 0, 0, 0, 0, 0],
+          history: [],
+        };
+        saveState();
+        renderStats();
+        showToast('Stats reset');
+      });
+
+      // ---------------------------------------------------------
+      // Initialize App Safely
+      // ---------------------------------------------------------
+      function initApp() {
+        try {
+          syncNativeInstalledApps();
+          applyTheme();
+          updatePresetStyles();
+          updateEmergencyUI();
+          updateTimerVisuals();
+          renderApps();
+          renderStats();
+          restoreActiveSession();
+          handleUrlBlockTrigger();
+        } catch (err) {
+          state = createDefaultState();
+          saveState();
+          applyTheme();
+          updatePresetStyles();
+          updateTimerVisuals();
+          renderApps();
+          renderStats();
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
