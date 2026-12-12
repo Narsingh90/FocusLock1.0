@@ -1,0 +1,18 @@
+{
+  "name": "FocusLock — Minimal Study App Blocker",
+  "short_name": "FocusLock",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F9FF",
+  "theme_color": "#0EA5E9",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
